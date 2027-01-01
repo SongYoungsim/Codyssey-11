@@ -1,10 +1,21 @@
 from pathlib import Path
 
-from fastapi import FastAPI
+from dotenv import load_dotenv
+from fastapi import FastAPI, Query
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+
+from core.places import CATEGORY_MAP, PlaceAPIError, search_places
+
+load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR / "frontend"
+
+TONE_OPTIONS = {
+    "friendly": "친한 친구 반말",
+    "curator": "차분한 큐레이터 존댓말",
+}
 
 app = FastAPI(title="룰루랄라")
 
@@ -12,6 +23,51 @@ app = FastAPI(title="룰루랄라")
 @app.get("/api/ping")
 def ping():
     return {"status": "ok"}
+
+
+@app.get("/api/meta")
+def get_meta():
+    return {
+        "categories": list(CATEGORY_MAP.keys()),
+        "tones": [
+            {"id": tone_id, "label": label}
+            for tone_id, label in TONE_OPTIONS.items()
+        ],
+    }
+
+
+@app.get("/api/recommend")
+async def recommend(
+    region: str = Query(..., min_length=1, max_length=50, description="검색 지역"),
+    category: str = Query(..., min_length=1, max_length=30, description="장소 종류"),
+    tone: str = Query("friendly", description="추천 이유 말투"),
+):
+    selected_tone = tone if tone in TONE_OPTIONS else "friendly"
+
+    try:
+        places = await search_places(region=region, category=category)
+    except PlaceAPIError as exc:
+        return JSONResponse(
+            status_code=502,
+            content={
+                "items": [],
+                "error": "장소 정보를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+                "detail": str(exc),
+            },
+        )
+
+    if not places:
+        return {
+            "items": [],
+            "tone": selected_tone,
+            "query": {"region": region.strip(), "category": category.strip()},
+        }
+
+    return {
+        "items": places,
+        "tone": selected_tone,
+        "query": {"region": region.strip(), "category": category.strip()},
+    }
 
 
 if FRONTEND_DIR.exists():

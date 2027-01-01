@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>룰루랄라 - 여행지 추천</title>
+  <title>룰루랄라 - AI 여행지 추천</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
@@ -11,14 +11,68 @@
     <header class="hero">
       <p class="badge">AI 여행지 추천</p>
       <h1>룰루랄라</h1>
-      <p class="subtitle">지역과 장소 종류를 고르면 어울리는 장소와 한 줄 추천 이유를 알려 드려요.</p>
+      <p class="subtitle">지역과 장소 종류를 고르면 어울리는 장소와 사진, 한 줄 추천 이유를 알려 드려요.</p>
     </header>
 
-    <section class="status-card">
-      <p id="api-status">서버 연결 상태를 확인하는 중...</p>
+    <section class="search-panel" aria-label="여행 조건 선택">
+      <form id="search-form" class="search-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="region-input">지역</label>
+            <input
+              id="region-input"
+              name="region"
+              type="text"
+              placeholder="예: 부산 해운대, 제주 서귀포, 강릉"
+              value="부산 해운대"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="category-select">장소 종류</label>
+            <select id="category-select" name="category" required>
+              <option value="관광명소">관광명소</option>
+              <option value="맛집">맛집</option>
+              <option value="카페">카페</option>
+              <option value="문화시설">문화시설</option>
+              <option value="숙소">숙소</option>
+            </select>
+          </div>
+
+          <button id="search-btn" type="submit" class="btn-primary">찾기</button>
+        </div>
+
+        <div class="quick-regions" aria-label="인기 지역 빠른 선택">
+          <span class="quick-label">빠른 선택:</span>
+          <button type="button" class="chip" data-region="서울 성수">서울 성수</button>
+          <button type="button" class="chip" data-region="부산 해운대">부산 해운대</button>
+          <button type="button" class="chip" data-region="제주 서귀포">제주 서귀포</button>
+          <button type="button" class="chip" data-region="강릉">강릉</button>
+          <button type="button" class="chip" data-region="경주">경주</button>
+          <button type="button" class="chip" data-region="여수">여수</button>
+        </div>
+
+        <fieldset class="tone-group">
+          <legend>추천 이유 말투</legend>
+          <label class="tone-option">
+            <input type="radio" name="tone" value="friendly" checked />
+            <span>친한 친구 반말</span>
+          </label>
+          <label class="tone-option">
+            <input type="radio" name="tone" value="curator" />
+            <span>차분한 큐레이터 존댓말</span>
+          </label>
+        </fieldset>
+      </form>
     </section>
 
+    <section id="status-area" class="status-area hidden" aria-live="polite"></section>
+
+    <section id="results-area" class="results-grid" aria-label="추천 장소 목록"></section>
+
     <footer class="footer">
+      <p id="api-status" class="server-pill">서버 연결 상태를 확인하는 중...</p>
       <p>당신의 가벼운 여행 친구, 룰루랄라</p>
     </footer>
   </main>
