@@ -62,7 +62,13 @@ function renderPlaces(items, hasReasonNotice) {
       img.alt = `${item.name} 사진`;
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
+      let triedFallbackThumb = false;
       img.addEventListener("error", () => {
+        if (!triedFallbackThumb && item.thumbnail_url && img.src !== item.thumbnail_url) {
+          triedFallbackThumb = true;
+          img.src = item.thumbnail_url;
+          return;
+        }
         thumbWrap.innerHTML = "";
         thumbWrap.appendChild(createFallbackThumb(item.category_name || ""));
       });
@@ -95,9 +101,7 @@ function renderPlaces(items, hasReasonNotice) {
       reason.textContent = item.reason;
     } else {
       reason.className = "place-reason missing";
-      reason.textContent = hasReasonNotice
-        ? "추천 이유를 불러오지 못했습니다."
-        : "다음 단계(Gemini API)에서 한 줄 추천 이유가 채워집니다.";
+      reason.textContent = "추천 이유를 불러오지 못했습니다.";
     }
 
     body.append(meta, title, address, reason);

@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from core.places import CATEGORY_MAP, PlaceAPIError, search_places
+from core.reasons import ReasonAPIError, generate_reasons, get_model_name
 
 load_dotenv()
 
@@ -63,11 +64,23 @@ async def recommend(
             "query": {"region": region.strip(), "category": category.strip()},
         }
 
-    return {
+    notice: str | None = None
+    try:
+        reason_map = await generate_reasons(places=places, tone_id=selected_tone)
+        for place in places:
+            place["reason"] = reason_map.get(place["id"])
+    except ReasonAPIError:
+        notice = "추천 이유를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요."
+
+    response_body = {
         "items": places,
         "tone": selected_tone,
+        "model": get_model_name(),
         "query": {"region": region.strip(), "category": category.strip()},
     }
+    if notice:
+        response_body["notice"] = notice
+    return response_body
 
 
 if FRONTEND_DIR.exists():

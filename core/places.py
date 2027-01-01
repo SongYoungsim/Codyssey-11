@@ -28,13 +28,13 @@ def _get_kakao_api_key() -> str:
     return api_key
 
 
-async def _fetch_thumbnail(
+async def _fetch_images(
     client: httpx.AsyncClient,
     headers: dict[str, str],
     region: str,
     place_name: str,
-) -> str | None:
-    """카카오 이미지 검색 API로 장소 썸네일 URL을 조회한다. 실패 시 None을 반환한다."""
+) -> tuple[str | None, str | None]:
+    """카카오 이미지 검색 API로 원본 이미지와 썸네일 URL을 함께 조회한다. 실패 시 (None, None)."""
     query = f"{region} {place_name}".strip()
     params = {"query": query, "size": 1, "sort": "accuracy"}
     try:
@@ -45,15 +45,20 @@ async def _fetch_thumbnail(
             timeout=5.0,
         )
         if response.status_code != 200:
-            return None
+            return None, None
         payload = response.json()
         documents = payload.get("documents")
         if not isinstance(documents, list) or not documents:
-            return None
-        thumb = documents[0].get("thumbnail_url")
-        return str(thumb) if thumb else None
+            return None, None
+        doc = documents[0]
+        image_url = doc.get("image_url")
+        thumb_url = doc.get("thumbnail_url")
+        return (
+            str(image_url) if image_url else None,
+            str(thumb_url) if thumb_url else None,
+        )
     except (httpx.HTTPError, ValueError):
-        return None
+        return None, None
 
 
 async def search_places(region: str, category: str) -> list[dict[str, Any]]:
@@ -117,8 +122,8 @@ async def search_places(region: str, category: str) -> list[dict[str, Any]]:
                 return []
 
             # 이미지 검색은 보조 정보이므로 실패해도 장소 목록 자체는 유지한다.
-            thumb_tasks = [
-                _fetch_thumbnail(
+            image_tasks = [
+                _fetch_images(
                     client,
                     headers,
                     clean_region,
@@ -126,7 +131,7 @@ async def search_places(region: str, category: str) -> list[dict[str, Any]]:
                 )
                 for doc in limited_docs
             ]
-            thumbnails = await asyncio.gather(*thumb_tasks)
+            images = await asyncio.gather(*image_tasks)
 
             places: list[dict[str, Any]] = []
             for idx, doc in enumerate(limited_docs):
@@ -134,6 +139,7 @@ async def search_places(region: str, category: str) -> list[dict[str, Any]]:
                 if not name:
                     continue
                 address = str(doc.get("road_address_name") or doc.get("address_name") or "").strip()
+                image_url, thumbnail_url = images[idx]
                 places.append(
                     {
                         "id": str(doc.get("id") or f"place-{idx}"),
@@ -141,7 +147,8 @@ async def search_places(region: str, category: str) -> list[dict[str, Any]]:
                         "address": address or "주소 정보 없음",
                         "category_name": str(doc.get("category_name") or clean_category).split(" > ")[-1],
                         "place_url": str(doc.get("place_url") or ""),
-                        "image_url": thumbnails[idx],
+                        "image_url": image_url or thumbnail_url,
+                        "thumbnail_url": thumbnail_url,
                         "reason": None,
                     }
                 )
