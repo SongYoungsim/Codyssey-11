@@ -60,5 +60,3 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 # .env.exampleì„ .envë¡œ ë³µì‚¬í•œ ë’¤ KAKAO_REST_API_KEY, GEMINI_API_KEY ì…ë ¥
 .venv/Scripts/python.exe -m uvicorn app:app --reload
 ```
-
-<!-- Å×½ºÆ®¿ë º¯°æ ¹®Àå -->
