@@ -1,9 +1,19 @@
+import logging
 import os
+import re
 from typing import Any
 
 import httpx
 
 OPENWEATHER_CURRENT_URL = "https://api.openweathermap.org/data/2.5/weather"
+
+# httpx/httpcore INFO 로그에 appid 쿼리 파라미터(API 키)가 그대로 찍히는 것을 방지한다.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
+
+
+def _redact_api_key(text: str) -> str:
+    return re.sub(r"(appid=)[^&\s]+", r"\1***", text)
 
 
 class WeatherAPIError(Exception):
@@ -88,4 +98,6 @@ async def fetch_current_weather(lat: float, lon: float) -> dict[str, Any]:
     except WeatherAPIError:
         raise
     except (httpx.HTTPError, ValueError, TypeError) as exc:
-        raise WeatherAPIError(f"날씨 API 통신에 실패했습니다: {exc}") from exc
+        raise WeatherAPIError(
+            f"날씨 API 통신에 실패했습니다: {_redact_api_key(str(exc))}"
+        ) from exc
