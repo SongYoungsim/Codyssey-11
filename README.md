@@ -1,6 +1,6 @@
 ﻿# 룰루랄라 여행가자 (Lululala)
 
-지역과 장소 종류, 추천 이유 말투를 선택하면 어울리는 장소·사진·한 줄 추천 이유를 붕붕 찾아 주는 웹 서비스입니다.
+지역과 장소 종류, 추천 이유 말투를 선택하면 어울리는 장소·사진·한 줄 추천 이유를 붕붕 찾아 주는 여행 추천 웹 서비스입니다.
 
 - **배포 주소**: https://codyssey-11.vercel.app
 - **LLM 모델**: `gemini-3.5-flash-lite` (Google Gemini API, Structured Output JSON 모드)
