@@ -140,6 +140,11 @@ async def search_places(region: str, category: str) -> list[dict[str, Any]]:
                     continue
                 address = str(doc.get("road_address_name") or doc.get("address_name") or "").strip()
                 image_url, thumbnail_url = images[idx]
+                try:
+                    lat = float(doc["y"]) if doc.get("y") not in (None, "") else None
+                    lon = float(doc["x"]) if doc.get("x") not in (None, "") else None
+                except (ValueError, TypeError):
+                    lat, lon = None, None
                 places.append(
                     {
                         "id": str(doc.get("id") or f"place-{idx}"),
@@ -149,6 +154,8 @@ async def search_places(region: str, category: str) -> list[dict[str, Any]]:
                         "place_url": str(doc.get("place_url") or ""),
                         "image_url": image_url or thumbnail_url,
                         "thumbnail_url": thumbnail_url,
+                        "lat": lat,
+                        "lon": lon,
                         "reason": None,
                     }
                 )

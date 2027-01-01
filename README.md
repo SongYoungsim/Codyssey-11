@@ -1,4 +1,4 @@
-﻿# 룰루랄라 여행가자 (Lululala)
+# 룰루랄라 여행가자 (Lululala)
 
 지역과 장소 종류, 추천 이유 말투를 선택하면 어울리는 장소·사진·한 줄 추천 이유를 붕붕 찾아 주는 여행 추천 웹 서비스입니다.
 
@@ -21,6 +21,7 @@
 
 - `KAKAO_REST_API_KEY`: 카카오 개발자센터 REST API 키 (로컬 검색·이미지 검색 공용, 카카오맵 API 활성화 필요)
 - `GEMINI_API_KEY`: Google AI Studio Gemini API 키
+- `OPENWEATHER_API_KEY` *(보너스 1)*: OpenWeatherMap 현재 날씨 API 키 (없어도 장소 추천은 정상 동작)
 - `GEMINI_MODEL` *(선택)*: 기본값은 `gemini-3.5-flash-lite`
 
 ## 주요 기능 및 예외 처리

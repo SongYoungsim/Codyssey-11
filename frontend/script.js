@@ -3,6 +3,7 @@ const regionInput = document.getElementById("region-input");
 const categorySelect = document.getElementById("category-select");
 const searchBtn = document.getElementById("search-btn");
 const statusArea = document.getElementById("status-area");
+const weatherBanner = document.getElementById("weather-banner");
 const resultsArea = document.getElementById("results-area");
 const apiStatusEl = document.getElementById("api-status");
 
@@ -16,6 +17,18 @@ function clearStatus() {
   if (!statusArea) return;
   statusArea.className = "status-area hidden";
   statusArea.textContent = "";
+}
+
+function setWeatherBanner(region, weather) {
+  if (!weatherBanner) return;
+  if (!weather || !weather.summary) {
+    weatherBanner.className = "weather-banner hidden";
+    weatherBanner.textContent = "";
+    return;
+  }
+  const emoji = weather.emoji || "🌤️";
+  weatherBanner.className = "weather-banner";
+  weatherBanner.textContent = `${emoji} ${region} 지금 날씨: ${weather.summary}`;
 }
 
 function getSelectedTone() {
@@ -136,6 +149,7 @@ async function handleSearch(event) {
 
   searchBtn.disabled = true;
   resultsArea.innerHTML = "";
+  setWeatherBanner("", null);
   setStatus("loading", `🚗 ${region}의 ${category} 보물 장소를 붕붕 찾고 있어요...`);
 
   try {
@@ -166,6 +180,7 @@ async function handleSearch(event) {
       clearStatus();
     }
 
+    setWeatherBanner(region, data.weather);
     renderPlaces(items, Boolean(data.notice));
   } catch (error) {
     setStatus("error", "😥 장소 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요!");

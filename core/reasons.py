@@ -53,6 +53,7 @@ def get_model_name() -> str:
 async def generate_reasons(
     places: list[dict[str, Any]],
     tone_id: str,
+    weather_summary: str | None = None,
 ) -> dict[str, str]:
     """장소 목록 전체를 Gemini API에 한 번에 전달해 장소 id별 추천 이유를 반환한다."""
     if not places:
@@ -66,6 +67,7 @@ async def generate_reasons(
     tone_instruction = TONE_INSTRUCTIONS.get(tone_id, TONE_INSTRUCTIONS["friendly"])
     prompt = template.format(
         tone=tone_instruction,
+        weather=weather_summary or "정보 없음",
         places=_format_places(places),
     )
 

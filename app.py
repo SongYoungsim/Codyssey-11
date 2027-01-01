@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from core.places import CATEGORY_MAP, PlaceAPIError, search_places
 from core.reasons import ReasonAPIError, generate_reasons, get_model_name
+from core.weather import WeatherAPIError, fetch_current_weather
 
 load_dotenv()
 logger = logging.getLogger("lululala")
@@ -66,9 +67,27 @@ async def recommend(
             "query": {"region": region.strip(), "category": category.strip()},
         }
 
+    weather: dict | None = None
+    first_with_coords = next(
+        (p for p in places if p.get("lat") is not None and p.get("lon") is not None),
+        None,
+    )
+    if first_with_coords:
+        try:
+            weather = await fetch_current_weather(
+                lat=float(first_with_coords["lat"]),
+                lon=float(first_with_coords["lon"]),
+            )
+        except WeatherAPIError as exc:
+            logger.warning("날씨 정보 조회 실패 (region=%s): %s", region.strip(), exc)
+
     notice: str | None = None
     try:
-        reason_map = await generate_reasons(places=places, tone_id=selected_tone)
+        reason_map = await generate_reasons(
+            places=places,
+            tone_id=selected_tone,
+            weather_summary=weather["summary"] if weather else None,
+        )
         for place in places:
             place["reason"] = reason_map.get(place["id"])
     except ReasonAPIError as exc:
@@ -79,6 +98,7 @@ async def recommend(
         "items": places,
         "tone": selected_tone,
         "model": get_model_name(),
+        "weather": weather,
         "query": {"region": region.strip(), "category": category.strip()},
     }
     if notice:
