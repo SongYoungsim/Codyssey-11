@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROMPT_PATH = BASE_DIR / "prompts" / "reason.txt"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 TONE_INSTRUCTIONS: dict[str, str] = {
     "friendly": "친한 친구에게 카톡 보내듯 편안하고 발랄한 반말(~해, ~야, ~추천해!)",

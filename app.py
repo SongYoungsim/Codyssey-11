@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -9,6 +10,7 @@ from core.places import CATEGORY_MAP, PlaceAPIError, search_places
 from core.reasons import ReasonAPIError, generate_reasons, get_model_name
 
 load_dotenv()
+logger = logging.getLogger("lululala")
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -69,7 +71,8 @@ async def recommend(
         reason_map = await generate_reasons(places=places, tone_id=selected_tone)
         for place in places:
             place["reason"] = reason_map.get(place["id"])
-    except ReasonAPIError:
+    except ReasonAPIError as exc:
+        logger.warning("추천 이유 생성 실패 (model=%s, tone=%s): %s", get_model_name(), selected_tone, exc)
         notice = "추천 이유를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요."
 
     response_body = {
