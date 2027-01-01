@@ -1,0 +1,24 @@
+# 환경변수 및 비밀 정보
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 로컬 참고용 미션 자료 (저장소 제외)
+미션1. AI 코딩 에이전트와 함께 여행지 추천 웹사이트 만들기.pdf
+AI 코딩 에이전트로 여행지 추천 웹 만들기.png
+
