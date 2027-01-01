@@ -136,7 +136,7 @@ async function handleSearch(event) {
 
   searchBtn.disabled = true;
   resultsArea.innerHTML = "";
-  setStatus("loading", `✈️ ${region}의 ${category} 보물 장소를 신나게 찾고 있어요...`);
+  setStatus("loading", `🚗 ${region}의 ${category} 보물 장소를 붕붕 찾고 있어요...`);
 
   try {
     const params = new URLSearchParams({ region, category, tone });
