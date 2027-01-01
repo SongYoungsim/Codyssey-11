@@ -20,7 +20,7 @@ TONE_OPTIONS = {
     "curator": "차분한 큐레이터 존댓말",
 }
 
-app = FastAPI(title="룰루랄라")
+app = FastAPI(title="룰루랄라 여행가자")
 
 
 @app.get("/api/ping")

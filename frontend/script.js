@@ -49,9 +49,10 @@ function createFallbackThumb(category) {
 function renderPlaces(items, hasReasonNotice) {
   resultsArea.innerHTML = "";
 
-  for (const item of items) {
+  items.forEach((item, index) => {
     const card = document.createElement("article");
     card.className = "place-card";
+    card.style.animationDelay = `${index * 0.06}s`;
 
     const thumbWrap = document.createElement("div");
     thumbWrap.className = "place-thumb-wrap";
@@ -84,7 +85,8 @@ function renderPlaces(items, hasReasonNotice) {
     meta.className = "place-meta";
     const tag = document.createElement("span");
     tag.className = "category-tag";
-    tag.textContent = item.category_name || "추천 장소";
+    const categoryLabel = item.category_name || "추천 장소";
+    tag.textContent = `${getCategoryEmoji(categoryLabel)} ${categoryLabel}`;
     meta.appendChild(tag);
 
     const title = document.createElement("h2");
@@ -112,13 +114,13 @@ function renderPlaces(items, hasReasonNotice) {
       link.href = item.place_url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "카카오맵에서 보기 →";
+      link.textContent = "🗺️ 카카오맵에서 보기 →";
       body.appendChild(link);
     }
 
     card.append(thumbWrap, body);
     resultsArea.appendChild(card);
-  }
+  });
 }
 
 async function handleSearch(event) {
@@ -134,7 +136,7 @@ async function handleSearch(event) {
 
   searchBtn.disabled = true;
   resultsArea.innerHTML = "";
-  setStatus("loading", `${region}의 ${category} 추천 목록을 불러오는 중입니다...`);
+  setStatus("loading", `✈️ ${region}의 ${category} 보물 장소를 신나게 찾고 있어요...`);
 
   try {
     const params = new URLSearchParams({ region, category, tone });
@@ -153,20 +155,20 @@ async function handleSearch(event) {
     if (items.length === 0) {
       setStatus(
         "empty",
-        `'${region} · ${category}' 조건에 맞는 장소가 없습니다. 다른 조건을 선택해 보세요.`,
+        `🥺 '${region} · ${category}' 조건에 맞는 장소가 없어요. 다른 지역이나 종류를 골라 볼까요?`,
       );
       return;
     }
 
     if (data.notice) {
-      setStatus("notice", data.notice);
+      setStatus("notice", `⚠️ ${data.notice}`);
     } else {
       clearStatus();
     }
 
     renderPlaces(items, Boolean(data.notice));
   } catch (error) {
-    setStatus("error", "장소 정보를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+    setStatus("error", "😥 장소 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요!");
   } finally {
     searchBtn.disabled = false;
   }
@@ -179,7 +181,7 @@ async function checkServerStatus() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     apiStatusEl.textContent = data.status === "ok"
-      ? "서버 연결 정상 (API 준비 완료)"
+      ? "✅ 서버 연결 정상 (여행 준비 완료!)"
       : "서버 응답을 확인해 주세요.";
   } catch (error) {
     apiStatusEl.textContent = "서버에 연결하지 못했습니다.";

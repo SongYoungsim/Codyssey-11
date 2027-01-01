@@ -3,22 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>룰루랄라 - AI 여행지 추천</title>
+  <title>룰루랄라 여행가자 ✈️</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="float-icon icon-1">✈️</span>
+    <span class="float-icon icon-2">🏝️</span>
+    <span class="float-icon icon-3">🎒</span>
+    <span class="float-icon icon-4">📸</span>
+  </div>
+
   <main class="container">
     <header class="hero">
-      <p class="badge">AI 여행지 추천</p>
-      <h1>룰루랄라</h1>
-      <p class="subtitle">지역과 장소 종류를 고르면 어울리는 장소와 사진, 한 줄 추천 이유를 알려 드려요.</p>
+      <p class="badge">✨ AI와 함께 떠나는 가벼운 여행</p>
+      <h1 class="hero-title">
+        <span class="title-gradient">룰루랄라 여행가자</span>
+        <span class="hero-emoji" aria-hidden="true">✈️</span>
+      </h1>
+      <p class="subtitle">
+        지역과 장소 종류만 골라 봐요! 🗺️<br />
+        어울리는 장소와 사진, 취향 저격 한 줄 추천 이유까지 뚝딱 알려 드려요.
+      </p>
     </header>
 
     <section class="search-panel" aria-label="여행 조건 선택">
       <form id="search-form" class="search-form">
         <div class="field-row">
           <div class="field">
-            <label for="region-input">지역</label>
+            <label for="region-input">📍 어디로 떠날까요?</label>
             <input
               id="region-input"
               name="region"
@@ -30,38 +46,41 @@
           </div>
 
           <div class="field">
-            <label for="category-select">장소 종류</label>
+            <label for="category-select">🎯 어떤 장소를 찾을까요?</label>
             <select id="category-select" name="category" required>
-              <option value="관광명소">관광명소</option>
-              <option value="맛집">맛집</option>
-              <option value="카페">카페</option>
-              <option value="문화시설">문화시설</option>
-              <option value="숙소">숙소</option>
+              <option value="관광명소">🗺️ 관광명소</option>
+              <option value="맛집">🍽️ 맛집</option>
+              <option value="카페">☕ 카페</option>
+              <option value="문화시설">🎨 문화시설</option>
+              <option value="숙소">🏨 숙소</option>
             </select>
           </div>
 
-          <button id="search-btn" type="submit" class="btn-primary">찾기</button>
+          <button id="search-btn" type="submit" class="btn-primary">
+            <span class="btn-text">떠나볼까? 찾으러 가기!</span>
+            <span class="btn-emoji" aria-hidden="true">🚀</span>
+          </button>
         </div>
 
         <div class="quick-regions" aria-label="인기 지역 빠른 선택">
-          <span class="quick-label">빠른 선택:</span>
-          <button type="button" class="chip" data-region="서울 성수">서울 성수</button>
-          <button type="button" class="chip" data-region="부산 해운대">부산 해운대</button>
-          <button type="button" class="chip" data-region="제주 서귀포">제주 서귀포</button>
-          <button type="button" class="chip" data-region="강릉">강릉</button>
-          <button type="button" class="chip" data-region="경주">경주</button>
-          <button type="button" class="chip" data-region="여수">여수</button>
+          <span class="quick-label">🔥 인기 여행지:</span>
+          <button type="button" class="chip" data-region="서울 성수">🏙️ 서울 성수</button>
+          <button type="button" class="chip" data-region="부산 해운대">🌊 부산 해운대</button>
+          <button type="button" class="chip" data-region="제주 서귀포">🍊 제주 서귀포</button>
+          <button type="button" class="chip" data-region="강릉">☕ 강릉</button>
+          <button type="button" class="chip" data-region="경주">🏯 경주</button>
+          <button type="button" class="chip" data-region="여수">✨ 여수</button>
         </div>
 
         <fieldset class="tone-group">
-          <legend>추천 이유 말투</legend>
+          <legend>💬 추천 이유 말투 선택</legend>
           <label class="tone-option">
             <input type="radio" name="tone" value="friendly" checked />
-            <span>친한 친구 반말</span>
+            <span class="tone-pill">😄 친한 친구 반말</span>
           </label>
           <label class="tone-option">
             <input type="radio" name="tone" value="curator" />
-            <span>차분한 큐레이터 존댓말</span>
+            <span class="tone-pill">🎧 차분한 큐레이터 존댓말</span>
           </label>
         </fieldset>
       </form>
@@ -73,7 +92,7 @@
 
     <footer class="footer">
       <p id="api-status" class="server-pill">서버 연결 상태를 확인하는 중...</p>
-      <p>당신의 가벼운 여행 친구, 룰루랄라</p>
+      <p>오늘도 신나게! 당신의 가벼운 여행 친구, <strong>룰루랄라 여행가자</strong> 🌈</p>
     </footer>
   </main>
 
